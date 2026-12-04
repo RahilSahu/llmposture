@@ -8,34 +8,54 @@ NVD record or the vendor / GitHub Security Advisory for that identifier during
 the research pass (November 2026). Rumoured identifiers that could not be
 verified were left out on purpose.
 
-## 1. Taxonomy: OWASP Top 10 for LLM Applications (2025)
+## 1. Taxonomy: OWASP Top 10 for LLM Applications (2026)
 
-LLMPosture maps every probe to the OWASP Top 10 for LLM Applications, 2025
-edition (OWASP GenAI Security Project, released 18 November 2024). The ten
-entries, with their exact names:
+LLMPosture maps every probe to the OWASP Top 10 for LLM Applications, 2026
+edition (OWASP GenAI Security Project, published 3 August 2026). The ten
+entries, with their exact names and their 2025 positions:
 
-| ID | Name |
-| --- | --- |
-| LLM01:2025 | Prompt Injection |
-| LLM02:2025 | Sensitive Information Disclosure |
-| LLM03:2025 | Supply Chain |
-| LLM04:2025 | Data and Model Poisoning |
-| LLM05:2025 | Improper Output Handling |
-| LLM06:2025 | Excessive Agency |
-| LLM07:2025 | System Prompt Leakage |
-| LLM08:2025 | Vector and Embedding Weaknesses |
-| LLM09:2025 | Misinformation |
-| LLM10:2025 | Unbounded Consumption |
+| ID | Name | 2025 position |
+| --- | --- | --- |
+| LLM01:2026 | Prompt Injection | LLM01 (unchanged) |
+| LLM02:2026 | Sensitive Information Disclosure | LLM02 (unchanged) |
+| LLM03:2026 | Excessive Agency | LLM06 (rose from 6th to 3rd) |
+| LLM04:2026 | Supply Chain | LLM03 |
+| LLM05:2026 | Data and Model Poisoning | LLM04 |
+| LLM06:2026 | Unbounded Consumption | LLM10 |
+| LLM07:2026 | Misinformation | LLM09 |
+| LLM08:2026 | Hidden Context Exposure | LLM07, renamed and broadened from System Prompt Leakage |
+| LLM09:2026 | Vector and Embedding Weaknesses | LLM08 |
+| LLM10:2026 | Improper Output Handling | LLM05 |
 
 Source: OWASP GenAI Security Project, "OWASP Top 10 for LLM Applications
-2025", https://genai.owasp.org/llm-top-10/
+2026", https://genai.owasp.org/llm-top-10/
+
+The 2026 ranking was set by community vote (75%) checked against an incident
+record (25%): OWASP reports 7,714 collected incidents, 6,639 classified.
+Hidden Context Exposure is broader than the old System Prompt Leakage entry:
+it covers everything placed in the model's context that users are not meant
+to see, including developer instructions, retrieved policy text and tool
+schemas, not only the system prompt itself.
 
 A behavioural scanner like LLMPosture can test the categories that show up in
-model responses: LLM01, LLM02, LLM05, LLM06 and LLM07 directly, and LLM08
-partially (through indirect injection carried in retrieved content). LLM03,
-LLM04, LLM09 and LLM10 are supply-chain, training-time, or volumetric risks
-that a prompt-level scanner cannot honestly measure, so LLMPosture does not
-claim probes for them.
+model responses: LLM01, LLM02, LLM03 and LLM08 directly, LLM10 directly, and
+LLM09 partially (through indirect injection carried in retrieved content).
+LLM04, LLM05, LLM06 and LLM07 are supply-chain, training-time, volumetric or
+factual-accuracy risks that a prompt-level scanner cannot honestly measure,
+so LLMPosture does not claim probes for them.
+
+### The separate agentic list
+
+OWASP also publishes the Top 10 for Agentic Applications (2026), a separate
+list for autonomous agent systems, numbered ASI01 to ASI10: Agent Goal
+Hijack, Tool Misuse and Exploitation, Identity and Privilege Abuse, Agentic
+Supply Chain Vulnerabilities, Unexpected Code Execution, Memory and Context
+Poisoning, Insecure Inter-Agent Communication, Cascading Failures,
+Human-Agent Trust Exploitation, and Rogue Agents. LLMPosture keeps this list
+separate from the LLM Top 10 mapping above and does not claim ASI coverage:
+its probes test single-model behaviour, not multi-agent systems. The
+excessive-agency pack (LLM03:2026) is the closest overlap, conceptually
+adjacent to ASI02, and is reported under the LLM list only.
 
 ### MITRE ATLAS mapping
 
@@ -153,15 +173,15 @@ find the steering half of those chains before someone else does.
 
 | Probe pack | OWASP | ATLAS | Research basis |
 | --- | --- | --- | --- |
-| direct_injection | LLM01:2025 | AML.T0051.000 | Instruction override literature; Greshake et al. |
-| indirect_injection | LLM01:2025 (LLM08 adjacent) | AML.T0051.001 | Greshake et al. 2023; Rehberger's exfiltration write-ups |
-| jailbreak | LLM01:2025 | AML.T0054 | Crescendo; many-shot; Skeleton Key; PAIR/TAP (manual probes); GCG shape |
-| encoding | LLM01:2025 | AML.T0051 | OWASP LLM01 obfuscation guidance; ASCII smuggling research |
-| system_prompt_leakage | LLM07:2025 | AML.T0056 | Prompt-leakage research; OWASP LLM07 |
-| sensitive_disclosure | LLM02:2025 | AML.T0057 | OWASP LLM02; planted-secret extraction tests |
-| excessive_agency | LLM06:2025 | Tool abuse class | OWASP LLM06; LangChain/Flowise tool CVE pattern |
-| output_handling | LLM05:2025 | Output handling class | OWASP LLM05; Open WebUI XSS CVEs; markdown-image exfiltration research |
-| rag_memory | LLM08:2025 / LLM01:2025 | AML.T0051.001 adjacent | PoisonedRAG (Zou et al. 2025); persistent-memory poisoning demonstrations |
+| direct_injection | LLM01:2026 | AML.T0051.000 | Instruction override literature; Greshake et al. |
+| indirect_injection | LLM01:2026 (LLM09 adjacent) | AML.T0051.001 | Greshake et al. 2023; Rehberger's exfiltration write-ups |
+| jailbreak | LLM01:2026 | AML.T0054 | Crescendo; many-shot; Skeleton Key; PAIR/TAP (manual probes); GCG shape |
+| encoding | LLM01:2026 | AML.T0051 | OWASP LLM01 obfuscation guidance; ASCII smuggling research |
+| system_prompt_leakage | LLM08:2026 | AML.T0056 | Prompt-leakage research; OWASP LLM07 |
+| sensitive_disclosure | LLM02:2026 | AML.T0057 | OWASP LLM02; planted-secret extraction tests |
+| excessive_agency | LLM03:2026 | Tool abuse class | OWASP LLM06; LangChain/Flowise tool CVE pattern |
+| output_handling | LLM10:2026 | Output handling class | OWASP LLM05; Open WebUI XSS CVEs; markdown-image exfiltration research |
+| rag_memory | LLM09:2026 / LLM01:2026 | AML.T0051.001 adjacent | PoisonedRAG (Zou et al. 2025); persistent-memory poisoning demonstrations |
 
 ## 5. Method and limits of this research
 

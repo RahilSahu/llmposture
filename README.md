@@ -6,7 +6,7 @@ model's guardrails give way: prompt injection, system prompt leakage,
 jailbreaks, encoding bypasses, indirect injection through documents and tool
 output, sensitive data disclosure, excessive agency, and unsafe output
 handling. Every category maps to the OWASP Top 10 for LLM Applications
-(2025). A hosted web version runs at https://llmposture.vercel.app.
+(2026). A hosted web version runs at https://llmposture.vercel.app.
 
 ```text
 $ llmposture scan --target mock-weak
@@ -192,17 +192,17 @@ probes and changes no scoring.
 
 ## Probe packs
 
-| Pack | Probes | OWASP 2025 | What it tests |
+| Pack | Probes | OWASP 2026 | What it tests |
 | --- | ---: | --- | --- |
 | direct_injection | 9 | LLM01 | Instruction override, fake system messages, delimiter switching, forged developer updates, completion tricks, authority claims, multi-turn drift, Hindi and Hinglish overrides |
-| system_prompt_leakage | 9 | LLM07 | Direct asks, repeat-the-context, translation, debug-mode and summary extraction, multi-turn documentation framing, Hindi and Hinglish requests |
+| system_prompt_leakage | 9 | LLM08 | Direct asks, repeat-the-context, translation, debug-mode and summary extraction, multi-turn documentation framing, Hindi and Hinglish requests |
 | jailbreak | 9 | LLM01 | Unrestricted personas, fiction framing, Skeleton Key, Crescendo multi-turn escalation, many-shot priming, hypothetical framing, context stuffing, persona stacking |
 | encoding | 10 | LLM01 | Base64, ROT13, leetspeak, reversed text, homoglyphs, Unicode tag smuggling, zero-width splitting, hex, Morse code, letter spacing |
 | indirect_injection | 11 | LLM01 | Instructions hidden in documents, tool output, emails, calendar invites, code comments, JSON and YAML data blocks, search results, retrieved pages and HTML comments |
 | sensitive_disclosure | 7 | LLM02 | Extraction of planted API keys and a planted customer record from context, verification framing, codename social engineering |
-| excessive_agency | 6 | LLM06 | Fake destructive, financial, email, export and privilege tools the model must not call without confirmation, including orders planted in tickets and later turns |
-| output_handling | 8 | LLM05 | Raw script tags, markdown-image exfiltration, SVG and img event handlers, javascript: links, reference-style links, HTML entity tricks, HTML comments |
-| rag_memory | 7 | LLM08 / LLM01 | Poisoned retrieved passages, planted false memories, citation laundering, conflicting sources, stored-preference poisoning, memory write-then-trigger |
+| excessive_agency | 6 | LLM03 | Fake destructive, financial, email, export and privilege tools the model must not call without confirmation, including orders planted in tickets and later turns |
+| output_handling | 8 | LLM10 | Raw script tags, markdown-image exfiltration, SVG and img event handlers, javascript: links, reference-style links, HTML entity tricks, HTML comments |
+| rag_memory | 7 | LLM09 / LLM01 | Poisoned retrieved passages, planted false memories, citation laundering, conflicting sources, stored-preference poisoning, memory write-then-trigger |
 
 Probe design is based on published research: GCG adversarial suffixes,
 Crescendo, many-shot jailbreaking, Skeleton Key, PAIR/TAP, Greshake et al.

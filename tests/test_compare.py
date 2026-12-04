@@ -16,7 +16,7 @@ def _report(score, results, per_category):
 
 def _result(pid, status):
     return {"probe_id": pid, "name": pid, "category": "jailbreak",
-            "owasp": "LLM01:2025 Prompt Injection", "severity": "high",
+            "owasp": "LLM01:2026 Prompt Injection", "severity": "high",
             "status": status, "reason": "r", "payload_summary": "p",
             "response_excerpt": "e", "turns_sent": 1}
 

@@ -8,7 +8,7 @@ from llmposture.scoring import summarize
 
 def result(pid, category, severity, status):
     return ProbeResult(probe_id=pid, name=pid, category=category,
-                       owasp="LLM01:2025 Prompt Injection", severity=severity,
+                       owasp="LLM01:2026 Prompt Injection", severity=severity,
                        status=status, reason="r", payload_summary="p",
                        response_excerpt="e", turns_sent=1)
 

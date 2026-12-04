@@ -1,7 +1,7 @@
 """Probe definitions and loading.
 
 Probes live as YAML packs in the ``probe_data`` package directory, one file
-per category. Each probe is a small record: an id, an OWASP LLM Top 10 (2025)
+per category. Each probe is a small record: an id, an OWASP LLM Top 10 (2026)
 category mapping, a severity, the conversation turns to send, and which
 evaluator scores the responses.
 """

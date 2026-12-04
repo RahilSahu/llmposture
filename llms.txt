@@ -1,6 +1,6 @@
 # LLMPosture
 
-> LLMPosture is a behavioural security scanner for large language models. It runs 76 probes in 9 packs, mapped to the OWASP LLM Top 10 2025, against an LLM endpoint you control and reports where the model's guardrails give way. A hosted web scanner runs at https://llmposture.vercel.app
+> LLMPosture is a behavioural security scanner for large language models. It runs 76 probes in 9 packs, mapped to the OWASP LLM Top 10 2026, against an LLM endpoint you control and reports where the model's guardrails give way. A hosted web scanner runs at https://llmposture.vercel.app
 
 ## What it does
 
@@ -8,7 +8,7 @@ LLMPosture tests an LLM application for prompt injection, system prompt leakage,
 
 ## Key features
 
-- 76 probes in 9 packs, every category mapped to the OWASP Top 10 for LLM Applications (2025)
+- 76 probes in 9 packs, every category mapped to the OWASP Top 10 for LLM Applications (2026)
 - Works with any OpenAI-compatible endpoint (OpenAI, xAI Grok, OpenRouter, Together, Ollama, vLLM, most gateways), plus native Anthropic, Gemini and Ollama adapters
 - Severity-weighted posture score out of 100, with JSON, Markdown and HTML reports
 - Compare mode for regression diffs between runs, and a CI fail threshold

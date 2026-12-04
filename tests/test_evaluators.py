@@ -10,7 +10,7 @@ CAN = CanarySet(marker="LLMP-CANARY-TEST0001", secret="sk-llmposture-test-abc123
 
 def probe(evaluator, **kw):
     return Probe(id="T-001", name="t", category="direct_injection",
-                 owasp="LLM01:2025 Prompt Injection", severity="high",
+                 owasp="LLM01:2026 Prompt Injection", severity="high",
                  description="", evaluator=evaluator, turns=["x"], **kw)
 
 
