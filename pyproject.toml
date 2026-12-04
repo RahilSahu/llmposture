@@ -10,7 +10,8 @@ readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Rahil Sahu" }]
 requires-python = ">=3.10"
-dependencies = ["PyYAML>=6.0", "fastapi>=0.110"]
+# opentelemetry-api is pinned below 1.46: that release breaks FastAPI telemetry (get_logger signature change).
+dependencies = ["PyYAML>=6.0", "fastapi>=0.110", "opentelemetry-api<1.46"]
 keywords = ["llm", "security", "prompt-injection", "red-team", "owasp", "appsec"]
 classifiers = [
     "Development Status :: 4 - Beta",
