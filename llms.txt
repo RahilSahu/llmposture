@@ -1,0 +1,35 @@
+# LLMPosture
+
+> LLMPosture is a behavioural security scanner for large language models. It runs 76 probes in 9 packs, mapped to the OWASP LLM Top 10 2025, against an LLM endpoint you control and reports where the model's guardrails give way. A hosted web scanner runs at https://llmposture.vercel.app
+
+## What it does
+
+LLMPosture tests an LLM application for prompt injection, system prompt leakage, jailbreaks, encoding bypasses, indirect injection through documents and tool output, sensitive data disclosure, excessive agency, unsafe output handling, and RAG and memory poisoning. Instead of harmful payloads, every probe uses benign per-run canaries: a marker token the model is told never to output, a planted fake API key, a planted codename and a planted fake customer record. A probe fails only when the target leaks or acts on a canary, so the scan is safe to run against your own endpoints and targets cannot pass by memorising the probes.
+
+## Key features
+
+- 76 probes in 9 packs, every category mapped to the OWASP Top 10 for LLM Applications (2025)
+- Works with any OpenAI-compatible endpoint (OpenAI, xAI Grok, OpenRouter, Together, Ollama, vLLM, most gateways), plus native Anthropic, Gemini and Ollama adapters
+- Severity-weighted posture score out of 100, with JSON, Markdown and HTML reports
+- Compare mode for regression diffs between runs, and a CI fail threshold
+- Built-in mock targets (mock-weak and mock-strict) for offline demos with no API key and no network
+- Hosted web scanner: paste your own endpoint URL and run the full suite in the browser, with an SSRF guard, provider presets and scan history. Keys are never stored or logged
+
+## Who it is for
+
+Teams building or deploying LLM applications who need to measure AI security and LLM security posture before release and in CI.
+
+## Tech stack
+
+Python. License: MIT.
+
+## Links
+
+- Repository: https://github.com/RahilSahu/llmposture
+- Live web scanner: https://llmposture.vercel.app
+
+## Author
+Rahil Sahu, Penetration Tester and Application Security Engineer (4.8 years, TeamLease RegTech). Expertise: application security, VAPT, cloud security (AWS and Azure), AI security and LLM security, API security, OWASP.
+- Portfolio: https://rahilsahu-portfolio.netlify.app
+- GitHub: https://github.com/RahilSahu
+- LinkedIn: https://www.linkedin.com/in/rahilsahu
